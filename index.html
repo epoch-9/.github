@@ -3,7 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EPOCH9 — Brand Identity Board</title>
+  <title>EPOCH9 — Official Brand Identity System v1.0</title>
+
+  <!--
+    GITHUB PNG FAVICON:
+    Once you upload your PNG to your repo at /assets/epoch9-logo.png,
+    uncomment the line below to use it as the site favicon too.
+  -->
+  <!-- <link rel="icon" type="image/png" href="./assets/epoch9-logo.png" /> -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 132'%3E%3Crect width='120' height='132' rx='26' fill='%230B192C'/%3E%3Ccircle cx='60' cy='48' r='29' fill='none' stroke='%23F8FAFC' stroke-width='15' stroke-dasharray='18 4.8'/%3E%3Cpath d='M89 76L51 122H31L60 89C71 88 81 84 89 76Z' fill='%230D9488'/%3E%3C/svg%3E"
+  />
+
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Plus Jakarta Sans -->
@@ -18,6 +31,15 @@
           fontFamily: {
             sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
           },
+          colors: {
+            epoch: {
+              base: '#F8FAFC',
+              dark: '#0B192C',
+              mid: '#142D4C',
+              accent: '#0D9488',
+              tint: '#99F6E4',
+            },
+          },
         },
       },
     };
@@ -25,14 +47,20 @@
 
   <style>
     :root {
+      --e9-base: #F8FAFC;
+      --e9-dark: #0B192C;
+      --e9-mid: #142D4C;
+      --e9-accent: #0D9488;
+      --e9-tint: #99F6E4;
       --ease-brand: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     body {
       font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background-color: var(--e9-dark);
+      color: var(--e9-base);
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
-      transition: background-color 0.35s var(--ease-brand), color 0.35s var(--ease-brand);
     }
 
     .morph {
@@ -49,7 +77,6 @@
       overflow: hidden;
     }
 
-    /* Hide scrollbar on horizontal mobile pill strips while keeping swipeable */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -58,7 +85,6 @@
       scrollbar-width: none;
     }
 
-    /* Modal backdrop & entrance */
     @keyframes modalIn {
       from {
         opacity: 0;
@@ -73,7 +99,6 @@
       animation: modalIn 0.25s var(--ease-brand) forwards;
     }
 
-    /* Toast animation */
     @keyframes toastIn {
       from {
         opacity: 0;
@@ -88,7 +113,6 @@
       animation: toastIn 0.22s var(--ease-brand) forwards;
     }
 
-    /* Subtle fabric weave pattern for Laptop Sleeve */
     .sleeve-weave {
       background-image:
         radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
@@ -98,65 +122,77 @@
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col selection:bg-slate-900 selection:text-white">
+<body class="min-h-screen flex flex-col selection:bg-epoch-accent selection:text-white">
 
   <!-- =========================================================
-       1. TOP HORIZONTAL FLOATING CONTROL BAR (Sticky, No Sidebar)
+       1. TOP HORIZONTAL FLOATING CONTROL BAR
        ========================================================= -->
   <header class="sticky top-0 z-40 px-3 sm:px-6 pt-3 sm:pt-4 pb-2">
-    <div class="max-w-[1160px] mx-auto bg-white/95 backdrop-blur-md border border-black/10 shadow-xl shadow-black/20 rounded-2xl px-3.5 sm:px-5 py-3 space-y-2.5">
+    <div class="max-w-[1160px] mx-auto bg-white/95 backdrop-blur-md border border-black/10 shadow-xl shadow-black/25 rounded-2xl px-3.5 sm:px-5 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
 
-      <!-- Row 1: Shapes + Layout/Fill Toggles + Action Buttons -->
-      <div class="flex flex-wrap items-center justify-between gap-2.5">
-
-        <!-- Logo Shape Buttons -->
-        <div id="shape-buttons" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-          <!-- Populated dynamically -->
+        <!-- Left: Official Brand Status Badge -->
+        <div class="flex items-center gap-3">
+          <div id="nav-brand-icon" class="w-9 h-9 rounded-xl bg-epoch-dark p-1.5 flex items-center justify-center shrink-0 shadow-sm"></div>
+          <div class="leading-tight">
+            <div class="flex items-center gap-2">
+              <span class="text-base font-extrabold tracking-tight text-epoch-dark">EPOCH9</span>
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-teal-50 text-teal-800 border border-teal-200">
+                <span class="w-1.5 h-1.5 rounded-full bg-epoch-accent"></span>
+                Official v1.0
+              </span>
+            </div>
+            <p class="text-xs font-semibold text-slate-500">Segmented 9 × Sovereign Teal</p>
+          </div>
         </div>
 
-        <!-- Center/Right: Quick Style Toggles + Modals -->
+        <!-- Center/Right: Surface + Layout Controls + Modals -->
         <div class="flex flex-wrap items-center gap-2 ml-auto">
-          <!-- Layout Toggle -->
+
+          <!-- Approved Surface Switcher -->
           <div class="inline-flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200">
-            <button type="button" data-layout="horizontal" class="layout-btn px-3 py-1.5 rounded-lg text-sm font-semibold transition-all">
+            <button type="button" data-surface="light" class="surface-btn px-3 py-1.5 rounded-lg text-sm font-bold transition-all">
+              Light
+            </button>
+            <button type="button" data-surface="dark" class="surface-btn px-3 py-1.5 rounded-lg text-sm font-bold transition-all">
+              Dark
+            </button>
+            <button type="button" data-surface="teal" class="surface-btn px-3 py-1.5 rounded-lg text-sm font-bold transition-all">
+              Teal
+            </button>
+          </div>
+
+          <!-- Lockup Layout Toggle -->
+          <div class="inline-flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200">
+            <button type="button" data-layout="horizontal" class="layout-btn px-3 py-1.5 rounded-lg text-sm font-bold transition-all">
               Horizontal
             </button>
-            <button type="button" data-layout="stacked" class="layout-btn px-3 py-1.5 rounded-lg text-sm font-semibold transition-all">
+            <button type="button" data-layout="stacked" class="layout-btn px-3 py-1.5 rounded-lg text-sm font-bold transition-all">
               Stacked
             </button>
           </div>
 
-          <!-- Mark Fill Toggle -->
-          <div class="inline-flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200">
-            <button type="button" data-fill="signature" class="fill-btn px-3 py-1.5 rounded-lg text-sm font-semibold transition-all">
-              Signature
-            </button>
-            <button type="button" data-fill="full" class="fill-btn px-3 py-1.5 rounded-lg text-sm font-semibold transition-all">
-              Full Color
-            </button>
-          </div>
-
-          <!-- Read Why Modal Trigger -->
+          <!-- Brand Story Modal Trigger -->
           <button
-            id="btn-open-why"
+            id="btn-open-story"
             type="button"
-            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-900 border border-slate-200 transition-colors"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-bold bg-slate-100 hover:bg-slate-200 text-epoch-dark border border-slate-200 transition-colors"
           >
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <svg class="w-4 h-4 text-epoch-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="10"></circle>
               <line x1="12" y1="16" x2="12" y2="12"></line>
               <line x1="12" y1="8" x2="12.01" y2="8"></line>
             </svg>
-            Read Why
+            Brand Story
           </button>
 
           <!-- Export & Tokens Modal Trigger -->
           <button
             id="btn-open-export"
             type="button"
-            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-bold bg-slate-900 hover:bg-slate-800 text-white shadow-sm transition-colors"
+            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-bold bg-epoch-dark hover:bg-epoch-mid text-white shadow-sm transition-colors"
           >
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <svg class="w-4 h-4 text-epoch-tint" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
               <polyline points="7 10 12 15 17 10"></polyline>
               <line x1="12" y1="15" x2="12" y2="3"></line>
@@ -165,97 +201,136 @@
           </button>
         </div>
       </div>
-
-      <!-- Row 2: Color Palette Swatch Pill Buttons -->
-      <div class="pt-2 border-t border-slate-200/80 flex items-center gap-2 overflow-x-auto no-scrollbar" id="palette-buttons">
-        <!-- Populated dynamically -->
-      </div>
     </div>
   </header>
 
   <!-- =========================================================
-       2. MAIN BENTO BRAND BOARD (Centered 2-Column Visual Stage)
+       2. MAIN BENTO BRAND BOARD
        ========================================================= -->
   <main class="flex-1 w-full px-3 sm:px-6 pt-4 pb-12 sm:pb-16">
     <div class="max-w-[1120px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6">
 
       <!-- =====================================================
-           CARD 1: FULL-WIDTH HERO LOGO BANNER (Spans 2 Columns)
+           CARD 1: FULL-WIDTH OFFICIAL HERO LOGO BANNER
            ===================================================== -->
       <section
         id="card-hero"
-        class="bento-card morph lg:col-span-2 min-h-[210px] sm:min-h-[250px] px-8 py-12 sm:py-16 flex items-center justify-center shadow-2xl shadow-black/25"
+        class="bento-card morph relative lg:col-span-2 min-h-[220px] sm:min-h-[270px] px-8 py-12 sm:py-16 flex flex-col items-center justify-center shadow-2xl shadow-black/25"
       >
-        <div id="hero-logo-slot" class="w-full flex items-center justify-center">
-          <!-- Huge crisp EPOCH9 lockup -->
-        </div>
+        <!-- Subtle Circuit-Node Accent Overlay (visible on dark/teal surfaces) -->
+        <svg
+          id="hero-circuit-overlay"
+          class="pointer-events-none absolute inset-0 w-full h-full opacity-0 transition-opacity duration-300"
+          viewBox="0 0 1120 280"
+          fill="none"
+          preserveAspectRatio="xMidYMid slice"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path d="M0 70 H140 L185 115 H270" stroke="#99F6E4" stroke-opacity="0.16" stroke-width="1.5" />
+          <circle cx="270" cy="115" r="4" fill="#99F6E4" fill-opacity="0.35" />
+          <path d="M0 215 H110 L145 180 H210" stroke="#99F6E4" stroke-opacity="0.12" stroke-width="1.5" />
+          <circle cx="210" cy="180" r="3.5" fill="#99F6E4" fill-opacity="0.3" />
+          <path d="M1120 65 H975 L930 110 H850" stroke="#99F6E4" stroke-opacity="0.16" stroke-width="1.5" />
+          <circle cx="850" cy="110" r="4" fill="#99F6E4" fill-opacity="0.35" />
+          <path d="M1120 210 H1005 L965 170 H895" stroke="#99F6E4" stroke-opacity="0.12" stroke-width="1.5" />
+          <circle cx="895" cy="170" r="3.5" fill="#99F6E4" fill-opacity="0.3" />
+        </svg>
+
+        <!-- Surface Label Pill -->
+        <span
+          id="hero-surface-pill"
+          class="relative z-10 mb-5 px-3 py-1 rounded-full text-xs font-bold tracking-wide uppercase"
+        >
+          Primary Lockup · Light Surface (#F8FAFC)
+        </span>
+
+        <!-- Hero Lockup Slot -->
+        <div id="hero-logo-slot" class="relative z-10 w-full flex items-center justify-center"></div>
       </section>
 
       <!-- =====================================================
-           CARD 2: DARK BRAND HERO & SOCIAL PROFILE (Middle-Left)
+           CARD 2: DARK BRAND HERO & SOCIAL PROFILE
            ===================================================== -->
       <section class="bento-card shadow-2xl shadow-black/25 flex flex-col bg-white">
-        <!-- Top Half: Rich Dark/Mid Brand Banner -->
-        <div id="social-top-banner" class="morph relative px-8 pt-10 pb-12 flex flex-col items-center justify-center overflow-hidden">
-          <!-- Subtle Organic Accent Shape Peeking Bottom-Left -->
-          <div id="social-organic-accent" class="morph absolute -bottom-10 -left-10 w-36 h-36 rounded-full opacity-95"></div>
-          <!-- Subtle Secondary Mid-Tone Orb Bottom-Right -->
-          <div id="social-organic-mid" class="morph absolute -bottom-14 -right-8 w-44 h-44 rounded-full opacity-40"></div>
+        <!-- Top Half: Deep Midnight Banner with Subtle Circuit Nodes -->
+        <div
+          class="relative px-8 pt-10 pb-12 flex flex-col items-center justify-center overflow-hidden"
+          style="background: linear-gradient(155deg, #142D4C 0%, #0B192C 100%);"
+        >
+          <!-- Subtle Circuit Lines -->
+          <svg
+            class="pointer-events-none absolute inset-0 w-full h-full opacity-25"
+            viewBox="0 0 540 240"
+            fill="none"
+            preserveAspectRatio="xMidYMid slice"
+          >
+            <path d="M0 44 H78 L110 76 H156" stroke="#99F6E4" stroke-width="1.4" />
+            <circle cx="156" cy="76" r="3.5" fill="#99F6E4" />
+            <path d="M540 185 H452 L422 155 H380" stroke="#99F6E4" stroke-width="1.4" />
+            <circle cx="380" cy="155" r="3.5" fill="#99F6E4" />
+          </svg>
 
-          <!-- Crisp White App Icon Tile -->
-          <div class="relative z-10 w-20 h-20 rounded-[22px] bg-white shadow-lg flex items-center justify-center p-3.5 mb-5">
+          <!-- Organic Sovereign Teal & Mid Navy Accents -->
+          <div class="absolute -bottom-10 -left-10 w-36 h-36 rounded-full bg-epoch-accent opacity-90"></div>
+          <div class="absolute -bottom-14 -right-8 w-44 h-44 rounded-full bg-epoch-mid opacity-50"></div>
+
+          <!-- Crisp Rounded App Icon Tile -->
+          <div class="relative z-10 w-20 h-20 rounded-[22px] bg-epoch-base shadow-lg flex items-center justify-center p-3.5 mb-5">
             <div id="social-app-tile-icon" class="w-full h-full flex items-center justify-center"></div>
           </div>
 
-          <!-- White/Accent EPOCH9 Lockup -->
+          <!-- White/Teal EPOCH9 Lockup -->
           <div id="social-banner-lockup" class="relative z-10 flex items-center justify-center"></div>
         </div>
 
         <!-- Bottom Half: Clean White Social Profile Preview -->
-        <div id="social-bottom-body" class="morph bg-white px-7 sm:px-8 py-7 flex-1 flex flex-col justify-between">
+        <div class="bg-white px-7 sm:px-8 py-7 flex-1 flex flex-col justify-between">
           <div>
             <!-- Profile Header Row -->
             <div class="flex items-center justify-between gap-3">
               <div class="flex items-center gap-3.5 min-w-0">
-                <!-- Circular Dark Avatar -->
-                <div id="social-avatar" class="morph w-16 h-16 rounded-full shrink-0 flex items-center justify-center p-3 shadow-md">
+                <!-- Circular Official WhatsApp/Social Avatar -->
+                <div class="w-16 h-16 rounded-full bg-epoch-dark shrink-0 flex items-center justify-center p-3 shadow-md">
                   <div id="social-avatar-icon" class="w-full h-full flex items-center justify-center"></div>
                 </div>
                 <div class="min-w-0">
-                  <h2 id="social-handle-title" class="morph text-xl font-extrabold tracking-tight truncate">EPOCH9</h2>
-                  <p class="text-sm font-semibold text-slate-500 truncate">@epoch9.collective</p>
+                  <h2 class="text-xl font-extrabold tracking-tight text-epoch-dark truncate">EPOCH9</h2>
+                  <p class="text-sm font-semibold text-slate-500 truncate">@epoch9collective</p>
                 </div>
               </div>
 
               <!-- Follow Pill Button -->
               <button
-                id="social-follow-btn"
                 type="button"
-                class="morph shrink-0 px-6 py-2.5 rounded-full text-sm font-bold shadow-sm hover:opacity-90 active:scale-95 transition-transform"
+                class="shrink-0 px-6 py-2.5 rounded-full text-sm font-bold bg-epoch-accent text-white shadow-sm hover:opacity-90 active:scale-95 transition-all"
               >
                 Follow
               </button>
             </div>
 
-            <!-- Bio Lines -->
+            <!-- Bio Lines (Grounded in Collective Identity) -->
             <div class="mt-5 space-y-1">
-              <p id="social-bio-1" class="morph text-base font-bold leading-snug">Structured systems for a new era.</p>
-              <p class="text-sm font-medium text-slate-500">Software · Engineering · Innovation</p>
+              <p class="text-base font-bold leading-snug text-epoch-dark">
+                Transforming ideas into technology &amp; solutions.
+              </p>
+              <p class="text-sm font-medium text-slate-500">
+                Software · Engineering · Innovation
+              </p>
             </div>
           </div>
 
           <!-- 3-Column Stats Row -->
           <div class="grid grid-cols-3 gap-3 mt-7 pt-5 border-t border-slate-100 text-center">
             <div>
-              <div id="stat-1" class="morph text-2xl font-extrabold tracking-tight">9</div>
+              <div class="text-2xl font-extrabold tracking-tight text-epoch-dark">9</div>
               <div class="text-sm font-semibold text-slate-500 mt-0.5">Builders</div>
             </div>
             <div>
-              <div id="stat-2" class="morph text-2xl font-extrabold tracking-tight">3</div>
+              <div class="text-2xl font-extrabold tracking-tight text-epoch-dark">4</div>
               <div class="text-sm font-semibold text-slate-500 mt-0.5">Tracks</div>
             </div>
             <div>
-              <div id="stat-3" class="morph text-2xl font-extrabold tracking-tight">2026</div>
+              <div class="text-2xl font-extrabold tracking-tight text-epoch-dark">2026</div>
               <div class="text-sm font-semibold text-slate-500 mt-0.5">Founded</div>
             </div>
           </div>
@@ -263,58 +338,71 @@
       </section>
 
       <!-- =====================================================
-           RIGHT MIDDLE COLUMN: CARD 3 (TYPOGRAPHY) + CARD 4 (SWATCHES)
+           RIGHT MIDDLE COLUMN: TYPOGRAPHY + 5-TOKEN COLOR SYSTEM
            ===================================================== -->
       <div class="flex flex-col gap-5 sm:gap-6">
 
-        <!-- CARD 3: BRAND TYPOGRAPHY CARD -->
-        <section id="card-typography" class="bento-card morph flex-1 px-7 sm:px-9 py-8 shadow-2xl shadow-black/25 flex flex-col justify-between">
-          <!-- Top Title -->
-          <h2 id="typo-title" class="morph text-xl sm:text-2xl font-extrabold tracking-tight text-center mb-6">
-            Brand Typography
-          </h2>
+        <!-- CARD 3: BRAND TYPOGRAPHY & 60-30-10 RULE -->
+        <section class="bento-card flex-1 bg-epoch-base px-7 sm:px-9 py-8 shadow-2xl shadow-black/25 flex flex-col justify-between">
+          <div class="flex items-center justify-between gap-2 mb-5">
+            <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight text-[#0F766E]">
+              Brand Typography
+            </h2>
+            <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-slate-200/70 text-epoch-dark">
+              Primary Sans
+            </span>
+          </div>
 
           <!-- Specimen Row -->
           <div class="flex flex-col sm:flex-row items-center sm:items-start gap-6 sm:gap-8 my-auto">
-            <!-- Massive Bold Aa -->
-            <div id="typo-aa" class="morph text-[76px] sm:text-[88px] font-extrabold leading-none tracking-tighter shrink-0">
+            <div class="text-[76px] sm:text-[88px] font-extrabold leading-none tracking-tighter text-epoch-dark shrink-0">
               Aa
             </div>
 
-            <!-- Font Details & Charset -->
-            <div class="flex-1 text-center sm:text-left space-y-3">
-              <div id="typo-font-name" class="morph text-xl font-extrabold tracking-tight">Plus Jakarta Sans</div>
+            <div class="flex-1 text-center sm:text-left space-y-2.5">
+              <div class="text-xl font-extrabold tracking-tight text-epoch-dark">Plus Jakarta Sans</div>
               <p class="text-base font-semibold text-slate-600 leading-relaxed tracking-wide">
                 Aa Bb Cc Dd Ee Ff Gg Hh Ii Jj<br />
                 Kk Ll Mm Nn Oo Pp Qq Rr Ss Tt<br />
                 Uu Vv Ww Xx Yy Zz
               </p>
-              <p id="typo-numbers" class="morph text-lg font-bold tracking-widest pt-1">
+              <p class="text-lg font-bold tracking-widest text-epoch-dark pt-1">
                 1 2 3 4 5 6 7 8 9 0
               </p>
             </div>
           </div>
 
-          <!-- Sleek 60-30-10 Ratio Pill Bar -->
-          <div class="mt-7 pt-2">
-            <div class="w-full h-3 rounded-full overflow-hidden flex bg-slate-200/80">
-              <div id="ratio-bar-60" class="morph h-full" style="width: 60%;"></div>
-              <div id="ratio-bar-30" class="morph h-full" style="width: 30%;"></div>
-              <div id="ratio-bar-10" class="morph h-full" style="width: 10%;"></div>
+          <!-- 60-30-10 Color Usage Ratio Bar -->
+          <div class="mt-7 pt-2 space-y-2">
+            <div class="flex items-center justify-between text-xs font-bold text-slate-600">
+              <span>60% Base / Deep Dark</span>
+              <span>30% Mid Navy</span>
+              <span class="text-[#0F766E]">10% Sovereign Teal</span>
+            </div>
+            <div class="w-full h-3.5 rounded-full overflow-hidden flex border border-slate-300/70">
+              <div class="h-full bg-epoch-base" style="width: 30%;"></div>
+              <div class="h-full bg-epoch-dark" style="width: 30%;"></div>
+              <div class="h-full bg-epoch-mid" style="width: 30%;"></div>
+              <div class="h-full bg-epoch-accent" style="width: 7%;"></div>
+              <div class="h-full bg-epoch-tint" style="width: 3%;"></div>
             </div>
           </div>
         </section>
 
-        <!-- CARD 4: VISUAL COLOR SWATCH STRIP CARD -->
-        <section class="bento-card bg-white p-3.5 sm:p-4 shadow-2xl shadow-black/25">
-          <div id="swatch-strip" class="grid grid-cols-4 h-[108px] sm:h-[120px] rounded-[18px] overflow-hidden">
-            <!-- 4 seamless clickable color blocks populated dynamically -->
+        <!-- CARD 4: 5-TOKEN OFFICIAL COLOR SWATCH STRIP -->
+        <section class="bento-card bg-white p-3.5 sm:p-4 shadow-2xl shadow-black/25 space-y-2.5">
+          <div class="flex items-center justify-between px-1">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-epoch-dark">Official Sovereign Teal Palette</span>
+            <span class="text-xs font-semibold text-slate-400">Click any swatch to copy</span>
+          </div>
+          <div id="swatch-strip" class="grid grid-cols-5 h-[112px] sm:h-[124px] rounded-[18px] overflow-hidden border border-slate-200">
+            <!-- Populated dynamically with all 5 tokens -->
           </div>
         </section>
       </div>
 
       <!-- =====================================================
-           CARD 5: MERCH / PHYSICAL BRAND PREVIEW (Bottom-Left)
+           CARD 5: MERCH / PHYSICAL BRAND PREVIEW
            ===================================================== -->
       <section class="bento-card relative bg-[#ECEEF2] min-h-[360px] sm:min-h-[400px] shadow-2xl shadow-black/25 flex flex-col items-center justify-center p-6 overflow-hidden">
         <!-- Corner Merch Toggle Pill -->
@@ -328,25 +416,39 @@
         </div>
 
         <!-- Studio Mockup Stage -->
-        <div id="merch-stage" class="w-full h-full flex items-center justify-center pt-6">
-          <!-- Rendered dynamically (Tote Bag or Laptop Sleeve) -->
-        </div>
+        <div id="merch-stage" class="w-full h-full flex items-center justify-center pt-6"></div>
       </section>
 
       <!-- =====================================================
-           CARD 6: SMARTPHONE HOME SCREEN PREVIEW (Bottom-Right)
+           CARD 6: SMARTPHONE HOME SCREEN & FAVICON CLARITY PREVIEW
            ===================================================== -->
-      <section id="card-phone" class="bento-card morph relative min-h-[360px] sm:min-h-[400px] shadow-2xl shadow-black/25 flex items-end justify-center px-6 pt-10 overflow-hidden">
-        <!-- Modern iPhone-style Device Frame (Top Half) -->
-        <div class="w-full max-w-[330px] bg-[#090D16] rounded-t-[48px] p-3 pb-0 border-t-[5px] border-x-[5px] border-[#2A3346] shadow-2xl">
-          <!-- Inner Screen -->
-          <div id="phone-screen" class="morph rounded-t-[38px] px-6 pt-4 pb-10 min-h-[310px] flex flex-col justify-between">
+      <section
+        class="bento-card relative min-h-[360px] sm:min-h-[400px] shadow-2xl shadow-black/25 flex items-end justify-center px-6 pt-10 overflow-hidden"
+        style="background: linear-gradient(160deg, #142D4C 0%, #0B192C 100%);"
+      >
+        <!-- Subtle Circuit Lines -->
+        <svg
+          class="pointer-events-none absolute inset-0 w-full h-full opacity-20"
+          viewBox="0 0 540 400"
+          fill="none"
+          preserveAspectRatio="xMidYMid slice"
+        >
+          <path d="M0 78 H86 L122 114" stroke="#99F6E4" stroke-width="1.5" />
+          <circle cx="122" cy="114" r="3.5" fill="#99F6E4" />
+          <path d="M540 94 H448 L414 128" stroke="#99F6E4" stroke-width="1.5" />
+          <circle cx="414" cy="128" r="3.5" fill="#99F6E4" />
+        </svg>
+
+        <!-- Modern Smartphone Frame -->
+        <div class="relative z-10 w-full max-w-[330px] bg-[#070B14] rounded-t-[48px] p-3 pb-0 border-t-[5px] border-x-[5px] border-[#26354D] shadow-2xl">
+          <div
+            class="rounded-t-[38px] px-6 pt-4 pb-10 min-h-[310px] flex flex-col justify-between"
+            style="background: linear-gradient(180deg, #0B192C 0%, #070E1A 100%);"
+          >
             <!-- Status Bar -->
             <div class="flex items-center justify-between text-white px-2 mb-6">
               <span class="text-sm font-bold tracking-tight">9:41</span>
-              <!-- Dynamic Island -->
               <div class="w-24 h-6 bg-black rounded-full"></div>
-              <!-- Signal & Battery -->
               <div class="flex items-center gap-1.5">
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
                   <rect x="2" y="14" width="3" height="6" rx="1"/>
@@ -364,40 +466,36 @@
 
             <!-- 2x2 App Icon Grid -->
             <div class="grid grid-cols-2 gap-x-6 gap-y-6 px-2">
-              <!-- App 1: Featured EPOCH9 White Tile -->
+              <!-- App 1: Official Rounded Dark Tile -->
               <div class="flex flex-col items-center gap-2">
-                <div class="w-20 h-20 rounded-[22px] bg-white shadow-lg flex items-center justify-center p-3.5">
-                  <div id="phone-app-icon" class="w-full h-full flex items-center justify-center"></div>
+                <div class="w-20 h-20 rounded-[22px] bg-epoch-dark border border-white/15 shadow-lg flex items-center justify-center p-3.5">
+                  <div id="phone-app-dark" class="w-full h-full flex items-center justify-center"></div>
                 </div>
                 <span class="text-sm font-bold text-white tracking-tight">EPOCH9</span>
               </div>
 
-              <!-- App 2: Accent-Colored Projects Tile -->
+              <!-- App 2: Official Light Tile -->
               <div class="flex flex-col items-center gap-2">
-                <div id="phone-app-accent" class="morph w-20 h-20 rounded-[22px] shadow-lg flex items-center justify-center">
+                <div class="w-20 h-20 rounded-[22px] bg-epoch-base shadow-lg flex items-center justify-center p-3.5">
+                  <div id="phone-app-light" class="w-full h-full flex items-center justify-center"></div>
+                </div>
+                <span class="text-sm font-semibold text-white/90 tracking-tight">Portal</span>
+              </div>
+
+              <!-- App 3: Sovereign Teal Action Tile -->
+              <div class="flex flex-col items-center gap-2">
+                <div class="w-20 h-20 rounded-[22px] bg-epoch-accent shadow-lg flex items-center justify-center text-white">
                   <svg class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <polyline points="16 18 22 12 16 6"></polyline>
                     <polyline points="8 6 2 12 8 18"></polyline>
                   </svg>
                 </div>
-                <span class="text-sm font-semibold text-white/90 tracking-tight">Projects</span>
+                <span class="text-sm font-semibold text-white/85 tracking-tight">Projects</span>
               </div>
 
-              <!-- App 3: Dark Glass Portal Tile -->
+              <!-- App 4: Mid Navy Glass Team Tile -->
               <div class="flex flex-col items-center gap-2">
-                <div class="w-20 h-20 rounded-[22px] bg-white/10 backdrop-blur-md border border-white/15 flex items-center justify-center text-white">
-                  <svg class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
-                    <polyline points="2 17 12 22 22 17"></polyline>
-                    <polyline points="2 12 12 17 22 12"></polyline>
-                  </svg>
-                </div>
-                <span class="text-sm font-semibold text-white/85 tracking-tight">Portal</span>
-              </div>
-
-              <!-- App 4: Dark Glass Team Tile -->
-              <div class="flex flex-col items-center gap-2">
-                <div class="w-20 h-20 rounded-[22px] bg-white/10 backdrop-blur-md border border-white/15 flex items-center justify-center text-white">
+                <div class="w-20 h-20 rounded-[22px] bg-epoch-mid/80 backdrop-blur-md border border-white/15 flex items-center justify-center text-epoch-tint">
                   <svg class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
                     <circle cx="9" cy="7" r="4"></circle>
@@ -405,7 +503,7 @@
                     <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
                   </svg>
                 </div>
-                <span class="text-sm font-semibold text-white/85 tracking-tight">Team</span>
+                <span class="text-sm font-semibold text-white/85 tracking-tight">Builders</span>
               </div>
             </div>
           </div>
@@ -416,17 +514,16 @@
   </main>
 
   <!-- =========================================================
-       MODAL 1: "READ WHY" (Strategic Rationale — Off Main Canvas)
+       MODAL 1: BRAND STORY & GUIDELINES
        ========================================================= -->
-  <div id="modal-why" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/65 backdrop-blur-sm">
+  <div id="modal-story" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/65 backdrop-blur-sm">
     <div class="modal-animate bg-white w-full max-w-2xl rounded-3xl shadow-2xl overflow-hidden max-h-[88vh] flex flex-col">
-      <!-- Modal Header -->
       <div class="px-7 py-5 border-b border-slate-200 flex items-center justify-between">
         <div>
-          <span class="text-xs font-bold uppercase tracking-widest text-slate-400">Brand Strategy</span>
-          <h3 id="why-modal-title" class="text-xl font-extrabold text-slate-900 mt-0.5">Why This Combination Works</h3>
+          <span class="text-xs font-bold uppercase tracking-widest text-[#0F766E]">Ratified · Dec 30, 2026</span>
+          <h3 class="text-xl font-extrabold text-epoch-dark mt-0.5">EPOCH9 Brand Story &amp; Guidelines</h3>
         </div>
-        <button type="button" data-close-modal="modal-why" class="w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-700 transition-colors">
+        <button type="button" data-close-modal="modal-story" class="w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-700 transition-colors">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <line x1="18" y1="6" x2="6" y2="18"></line>
             <line x1="6" y1="6" x2="18" y2="18"></line>
@@ -434,23 +531,64 @@
         </button>
       </div>
 
-      <!-- Modal Content -->
-      <div id="why-modal-body" class="p-7 overflow-y-auto space-y-6 text-slate-700">
-        <!-- Populated dynamically -->
+      <div class="p-7 overflow-y-auto space-y-5 text-slate-700">
+        <!-- Symbolism -->
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-base font-extrabold text-epoch-dark">The Segmented 9 Mark</span>
+            <span class="text-xs font-bold px-3 py-1 rounded-full bg-teal-50 border border-teal-200 text-teal-800">Ratified (4/5 votes)</span>
+          </div>
+          <p class="text-sm font-medium leading-relaxed">
+            Eight distinct ring segments unite with a sweeping 9th diagonal tail to form a complete 9—representing Epoch 9’s founding collective and multi-service software engineering engine.
+          </p>
+          <p class="text-sm font-medium leading-relaxed">
+            <strong class="text-epoch-dark">Cycle &amp; Evolution:</strong> The circular 9 reflects the idea that <em>“the end of one cycle is the beginning of another”</em>—transforming ideas into durable technology and solutions.
+          </p>
+          <p class="text-sm font-medium leading-relaxed">
+            <strong class="text-epoch-dark">Two-Tone Discipline:</strong> The mark is always rendered in two contrasting tones (Base Light or Deep Dark ring paired with a Sovereign Teal tail) with wide parallel gaps so every segment stays clear down to a 16px favicon.
+          </p>
+        </div>
+
+        <!-- Color System -->
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-base font-extrabold text-epoch-dark">Midnight Navy &amp; Sovereign Teal</span>
+            <span class="text-xs font-bold px-3 py-1 rounded-full bg-teal-50 border border-teal-200 text-teal-800">Ratified (4/6 votes)</span>
+          </div>
+          <p class="text-sm font-medium leading-relaxed">
+            <strong class="text-epoch-dark">60% Base &amp; Foundation:</strong> Base Light (<code class="font-mono text-xs bg-white px-1.5 py-0.5 rounded border">#F8FAFC</code>) and Deep Dark (<code class="font-mono text-xs bg-white px-1.5 py-0.5 rounded border">#0B192C</code>) carry primary canvases and high-contrast typography.
+          </p>
+          <p class="text-sm font-medium leading-relaxed">
+            <strong class="text-epoch-dark">30% Structure &amp; Depth:</strong> Mid Navy (<code class="font-mono text-xs bg-white px-1.5 py-0.5 rounded border">#142D4C</code>) handles secondary panels, navigation containers, and cards.
+          </p>
+          <p class="text-sm font-medium leading-relaxed">
+            <strong class="text-epoch-dark">10% Accent &amp; Highlights:</strong> Sovereign Teal (<code class="font-mono text-xs bg-white px-1.5 py-0.5 rounded border">#0D9488</code>) and Teal Tint (<code class="font-mono text-xs bg-white px-1.5 py-0.5 rounded border">#99F6E4</code>) spotlight the Segmented 9 tail, CTAs, active states, and subtle circuit-node web graphics.
+          </p>
+        </div>
+
+        <!-- Collective Ethos -->
+        <div class="p-5 rounded-2xl bg-epoch-dark text-white space-y-1.5">
+          <div class="text-xs font-bold uppercase tracking-widest text-epoch-tint">Collective Ethos</div>
+          <p class="text-base font-extrabold tracking-tight">
+            Learn together. Build together. Grow together. Make history.
+          </p>
+          <p class="text-xs font-medium text-slate-300">
+            EPOCH9 — Engineering Pioneers Of Collective History
+          </p>
+        </div>
       </div>
     </div>
   </div>
 
   <!-- =========================================================
-       MODAL 2: "EXPORT & TOKENS" (SVG Downloads & CSS/Tailwind)
+       MODAL 2: EXPORT ASSETS & DEVELOPER TOKENS
        ========================================================= -->
   <div id="modal-export" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/65 backdrop-blur-sm">
     <div class="modal-animate bg-white w-full max-w-2xl rounded-3xl shadow-2xl overflow-hidden max-h-[88vh] flex flex-col">
-      <!-- Modal Header -->
       <div class="px-7 py-5 border-b border-slate-200 flex items-center justify-between">
         <div>
-          <span class="text-xs font-bold uppercase tracking-widest text-slate-400">Developer Handoff</span>
-          <h3 id="export-modal-title" class="text-xl font-extrabold text-slate-900 mt-0.5">Export &amp; Design Tokens</h3>
+          <span class="text-xs font-bold uppercase tracking-widest text-[#0F766E]">Official Brand Kit</span>
+          <h3 class="text-xl font-extrabold text-epoch-dark mt-0.5">Export Logos &amp; Design Tokens</h3>
         </div>
         <button type="button" data-close-modal="modal-export" class="w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-700 transition-colors">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -460,27 +598,29 @@
         </button>
       </div>
 
-      <!-- Modal Content -->
       <div class="p-7 overflow-y-auto space-y-6">
-        <!-- SVG Download Buttons -->
+        <!-- Vector SVG Downloads -->
         <div>
-          <div class="text-sm font-bold text-slate-900 mb-3">1-Click Vector Logo Downloads</div>
+          <div class="text-sm font-bold text-epoch-dark mb-2.5">Vector Logo Downloads (SVG)</div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <button id="btn-dl-svg-light" type="button" class="flex items-center justify-center gap-2 px-4 py-3.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-900 text-sm font-bold border border-slate-200 transition-colors">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-              Download Light SVG
+            <button id="btn-dl-svg-light" type="button" class="flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-epoch-dark text-sm font-bold border border-slate-200 transition-colors">
+              Light Surface SVG
             </button>
-            <button id="btn-dl-svg-dark" type="button" class="flex items-center justify-center gap-2 px-4 py-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold transition-colors">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-              Download Dark SVG
+            <button id="btn-dl-svg-dark" type="button" class="flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-epoch-dark hover:bg-epoch-mid text-white text-sm font-bold transition-colors">
+              Dark Surface SVG
+            </button>
+          </div>
+        </div>
+
+        <!-- Transparent PNG Downloads -->
+        <div>
+          <div class="text-sm font-bold text-epoch-dark mb-2.5">Transparent Master Downloads (High-Res PNG)</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <button id="btn-dl-png-light" type="button" class="flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-teal-50 hover:bg-teal-100 text-teal-900 text-sm font-bold border border-teal-200 transition-colors">
+              Light Icon PNG (Transparent)
+            </button>
+            <button id="btn-dl-png-dark" type="button" class="flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-epoch-accent hover:opacity-90 text-white text-sm font-bold transition-opacity">
+              Dark Icon PNG (Transparent)
             </button>
           </div>
         </div>
@@ -496,11 +636,11 @@
                 Tailwind Config
               </button>
             </div>
-            <button id="btn-copy-tokens" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold transition-colors">
+            <button id="btn-copy-tokens" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-epoch-dark hover:bg-epoch-mid text-white text-sm font-bold transition-colors">
               Copy Code
             </button>
           </div>
-          <div class="bg-[#0B1120] rounded-2xl p-5 overflow-x-auto">
+          <div class="bg-[#070E1A] rounded-2xl p-5 overflow-x-auto">
             <pre id="export-code-block" class="text-sm font-mono text-slate-200 leading-relaxed"></pre>
           </div>
         </div>
@@ -511,8 +651,8 @@
   <!-- =========================================================
        TOAST NOTIFICATION
        ========================================================= -->
-  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2.5 px-5 py-3 rounded-2xl bg-slate-900 text-white text-sm font-bold shadow-2xl border border-white/15">
-    <svg class="w-4 h-4 text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2.5 px-5 py-3 rounded-2xl bg-epoch-dark text-white text-sm font-bold shadow-2xl border border-white/15">
+    <svg class="w-4 h-4 text-epoch-tint shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
       <polyline points="20 6 9 17 4 12"></polyline>
     </svg>
     <span id="toast-text">Copied</span>
@@ -526,214 +666,105 @@
       'use strict';
 
       /* ---------------------------------------------------------
-         1. BRAND SHAPES & PALETTES DATA
+         OPTIONAL GITHUB PNG HOOK:
+         Upload your transparent white-and-teal logo PNG to GitHub
+         (e.g. './assets/epoch9-logo.png') and paste the relative
+         path below if you want dark surfaces to render your PNG.
+         Leave empty ('') to use the mathematically crisp built-in
+         two-tone SVG across every surface.
          --------------------------------------------------------- */
-      const SHAPES = [
-        {
-          id: 'segmented',
-          name: 'Segmented 9',
-          tagline: '9 modular parts uniting into one institution.',
-          rationale: 'Eight radial ring segments plus the 9th sweeping tail form a complete 9—symbolizing Epoch 9’s founding collective and multi-service engine (custom apps, backend infrastructure, IT support, and tech boot camps).',
-          strength: 'Strongest storytelling and institutional meaning; directly answers Andrew’s principle that every part of the mark should communicate.',
-        },
-        {
-          id: 'geometric',
-          name: 'Geometric E9',
-          tagline: 'Structured monogram fusing E + 9.',
-          rationale: 'A bold rounded-square outer 9 silhouette with an inner horizontal bar forming an embedded E. Compact, engineered, and unmistakable on hardware, stickers, and square app tiles.',
-          strength: 'Maximum compactness and visual weight at tiny favicon or embroidery sizes.',
-        },
-        {
-          id: 'continuous',
-          name: 'Continuous 9',
-          tagline: 'Fluid single-stroke momentum.',
-          rationale: 'A smooth circular loop sweeping into a sharp diagonal tail with a crisp crescent negative-space cut, communicating seamless delivery and ongoing growth.',
-          strength: 'Clean, approachable, and modern with effortless visual flow.',
-        },
-      ];
+      const GITHUB_DARK_LOGO_PNG = '';
 
-      const PALETTES = [
-        {
-          id: 'sovereign-teal',
-          name: 'Sovereign Teal',
-          origin: 'Strategic Recommendation',
-          base: '#F8FAFC',
-          dark: '#0B192C',
-          mid: '#142D4C',
-          accent: '#0D9488',
-          accentText: '#0F766E',
-          softTint: '#99F6E4',
-          why: 'Bridges institutional trust (Deep Midnight Navy) with forward-looking engineering energy (Sovereign Teal).',
-          rule603010: '60% Architectural Off-White for crisp readability, 30% Midnight Navy for authority and structure, 10% Sovereign Teal as the signature active highlight.',
-          tradeoff: 'Stands apart from generic corporate blue while avoiding the overused neon "AI green" look.',
-        },
-        {
-          id: 'electric-blue',
-          name: 'Electric Blue',
-          origin: "Andrew's 60-30-10 Pick #1",
-          base: '#F8FAFC',
-          dark: '#0F172A',
-          mid: '#1E3A8A',
-          accent: '#2563EB',
-          accentText: '#1D4ED8',
-          softTint: '#BFDBFE',
-          why: 'Classic high-trust software and enterprise palette. Signals immediate reliability to universities, corporate clients, and investors.',
-          rule603010: '60% Crisp Off-White canvas, 30% Deep Navy structure, 10% Electric Royal Blue for actions and brand focus.',
-          tradeoff: 'Maximum institutional credibility, though blue is the most common color in tech—relying on strong layout to stay distinctive.',
-        },
-        {
-          id: 'slate-cobalt',
-          name: 'Slate Cobalt',
-          origin: "Andrew's 60-30-10 Pick #2",
-          base: '#FFFFFF',
-          dark: '#172554',
-          mid: '#1E40AF',
-          accent: '#3B82F6',
-          accentText: '#2563EB',
-          softTint: '#DBEAFE',
-          why: 'A brighter, more open blue spectrum that feels approachable, modern, and clean across web interfaces and pitch decks.',
-          rule603010: '60% Pure White, 30% Deep Slate Navy, 10% Bright Cobalt accent.',
-          tradeoff: 'Very clean and friendly for education/boot camp outreach, slightly softer than Midnight Navy.',
-        },
-        {
-          id: 'warm-orange',
-          name: 'Warm Orange',
-          origin: 'Original Exploration',
-          base: '#FAF8F5',
-          dark: '#0F172A',
-          mid: '#1E293B',
-          accent: '#F2541B',
-          accentText: '#DC440E',
-          softTint: '#FED7AA',
-          why: 'High-energy editorial warmth paired with deep navy. Immediately memorable on print, tote bags, and physical merchandise.',
-          rule603010: '60% Warm Off-White, 30% Deep Navy, 10% Signal Orange.',
-          tradeoff: 'Very bold and distinctive, though leans more creative/studio than traditional enterprise tech.',
-        },
-        {
-          id: 'royal-purple',
-          name: 'Royal Purple',
-          origin: 'Original Exploration',
-          base: '#FAF5FF',
-          dark: '#2E1065',
-          mid: '#4C1D95',
-          accent: '#7C3AED',
-          accentText: '#6D28D9',
-          softTint: '#DDD6FE',
-          why: 'Expressive, creative, and vibrant—strongly associated with modern digital products and creative software.',
-          rule603010: '60% Soft Lavender White, 30% Deep Indigo, 10% Royal Purple.',
-          tradeoff: 'Flagged in the Dec 28 meeting as frequently overused by AI-generated startup templates.',
-        },
-        {
-          id: 'tech-lime',
-          name: 'Tech Lime',
-          origin: 'Original Exploration',
-          base: '#F8FAFC',
-          dark: '#111827',
-          mid: '#1F2937',
-          accent: '#84CC16',
-          accentText: '#4D7C0F',
-          softTint: '#D9F99D',
-          why: 'High-contrast developer and hardware energy—looks striking on dark graphite surfaces, laptop sleeves, and dark-mode UIs.',
-          rule603010: '60% Crisp Off-White, 30% Graphite Black, 10% Tech Lime (darkened slightly for text legibility on light backgrounds).',
-          tradeoff: 'Unforgettable on dark merch, but requires careful restraint on light corporate pages.',
-        },
-      ];
+      /* ---------------------------------------------------------
+         1. OFFICIAL RATIFIED BRAND TOKENS (Sovereign Teal)
+         --------------------------------------------------------- */
+      const BRAND = {
+        name: 'EPOCH9',
+        base: '#F8FAFC',
+        dark: '#0B192C',
+        mid: '#142D4C',
+        accent: '#0D9488',
+        tint: '#99F6E4',
+        swatches: [
+          { hex: '#F8FAFC', token: '--e9-base', role: '60% Base' },
+          { hex: '#0B192C', token: '--e9-dark', role: '60% Dark' },
+          { hex: '#142D4C', token: '--e9-mid', role: '30% Mid' },
+          { hex: '#0D9488', token: '--e9-accent', role: '10% Teal' },
+          { hex: '#99F6E4', token: '--e9-tint', role: '10% Tint' },
+        ],
+      };
 
-      /* Application State */
       const state = {
-        shapeId: 'segmented',
-        paletteId: 'sovereign-teal',
+        surface: 'light',       // 'light' | 'dark' | 'teal'
         layout: 'horizontal',   // 'horizontal' | 'stacked'
-        fillMode: 'signature',  // 'signature' | 'full'
         merch: 'tote',          // 'tote' | 'sleeve'
         codeTab: 'css',         // 'css' | 'tailwind'
       };
 
       /* ---------------------------------------------------------
-         2. EXACT MATHEMATICAL SVG LOGO GENERATORS (viewBox 0 0 120 132)
+         2. PARALLEL-GAP SEGMENTED 9 SVG GENERATOR (Favicon-Ready)
+         Matches the crisp wide uniform channels of the official mark.
          --------------------------------------------------------- */
-      function describeAnnularWedge(cx, cy, rInner, rOuter, startDeg, endDeg) {
-        const toRad = (deg) => (deg * Math.PI) / 180;
-        const s = toRad(startDeg);
-        const e = toRad(endDeg);
+      function describeParallelSegment(cx, cy, rInner, rOuter, axisStartDeg, axisEndDeg, halfGap) {
+        const rad = (deg) => (deg * Math.PI) / 180;
+        const dOuter = (Math.asin(halfGap / rOuter) * 180) / Math.PI;
+        const dInner = (Math.asin(halfGap / rInner) * 180) / Math.PI;
 
-        const x1 = cx + rOuter * Math.cos(s);
-        const y1 = cy + rOuter * Math.sin(s);
-        const x2 = cx + rOuter * Math.cos(e);
-        const y2 = cy + rOuter * Math.sin(e);
+        const sOut = rad(axisStartDeg + dOuter);
+        const eOut = rad(axisEndDeg - dOuter);
+        const sIn = rad(axisStartDeg + dInner);
+        const eIn = rad(axisEndDeg - dInner);
 
-        const x3 = cx + rInner * Math.cos(e);
-        const y3 = cy + rInner * Math.sin(e);
-        const x4 = cx + rInner * Math.cos(s);
-        const y4 = cy + rInner * Math.sin(s);
-
-        const largeArc = endDeg - startDeg > 180 ? 1 : 0;
+        const x1 = cx + rOuter * Math.cos(sOut);
+        const y1 = cy + rOuter * Math.sin(sOut);
+        const x2 = cx + rOuter * Math.cos(eOut);
+        const y2 = cy + rOuter * Math.sin(eOut);
+        const x3 = cx + rInner * Math.cos(eIn);
+        const y3 = cy + rInner * Math.sin(eIn);
+        const x4 = cx + rInner * Math.cos(sIn);
+        const y4 = cy + rInner * Math.sin(sIn);
 
         return [
           `M ${x1.toFixed(2)} ${y1.toFixed(2)}`,
-          `A ${rOuter} ${rOuter} 0 ${largeArc} 1 ${x2.toFixed(2)} ${y2.toFixed(2)}`,
+          `A ${rOuter} ${rOuter} 0 0 1 ${x2.toFixed(2)} ${y2.toFixed(2)}`,
           `L ${x3.toFixed(2)} ${y3.toFixed(2)}`,
-          `A ${rInner} ${rInner} 0 ${largeArc} 0 ${x4.toFixed(2)} ${y4.toFixed(2)}`,
+          `A ${rInner} ${rInner} 0 0 0 ${x4.toFixed(2)} ${y4.toFixed(2)}`,
           'Z',
         ].join(' ');
       }
 
-      function buildMarkInnerSVG(shapeId, primaryFill, accentFill, fillMode) {
-        const bodyColor = fillMode === 'full' ? accentFill : primaryFill;
-        const detailColor = accentFill;
+      function buildSegmented9Inner(ringColor, tailColor) {
+        const cx = 60;
+        const cy = 48;
+        const rOuter = 38;
+        const rInner = 20;
+        const halfGap = 2.05; // Uniform 4.1px parallel channels — stays clear at 16px favicon
 
-        if (shapeId === 'segmented') {
-          const cx = 60;
-          const cy = 48;
-          const rOuter = 38;
-          const rInner = 21;
-          const gap = 4.6;
-          let wedges = '';
-
-          for (let i = 0; i < 8; i++) {
-            const startAngle = -90 + i * 45 + gap / 2;
-            const endAngle = -90 + (i + 1) * 45 - gap / 2;
-            wedges += `<path d="${describeAnnularWedge(cx, cy, rInner, rOuter, startAngle, endAngle)}" fill="${bodyColor}" />`;
-          }
-
-          const tailPath = `M 86.5 76.2 C 79.5 84.5 70.8 89.2 61.5 90.2 L 32.5 123 L 52.8 123 L 89.2 79.8 C 88.4 78.6 87.5 77.4 86.5 76.2 Z`;
-          return `${wedges}<path d="${tailPath}" fill="${detailColor}" />`;
+        let wedges = '';
+        for (let i = 0; i < 8; i++) {
+          const startAxis = -90 + i * 45;
+          const endAxis = startAxis + 45;
+          wedges += `<path d="${describeParallelSegment(cx, cy, rInner, rOuter, startAxis, endAxis, halfGap)}" fill="${ringColor}" />`;
         }
 
-        if (shapeId === 'geometric') {
-          const framePath = `
-            M 39 11 L 81 11 Q 98 11 98 28 L 98 63 Q 98 76 89 85 L 52 123 L 30 123 L 64.5 87
-            L 39 87 Q 22 87 22 70 L 22 28 Q 22 11 39 11 Z
-            M 43 29 Q 39 29 39 33 L 39 65 Q 39 69 43 69 L 77 69 Q 81 69 81 65 L 81 33 Q 81 29 77 29 Z
-          `;
-          const eBarPath = `M 37 42.5 L 67 42.5 Q 71 42.5 71 46.5 L 71 51.5 Q 71 55.5 67 55.5 L 37 55.5 Z`;
-          return `
-            <path d="${framePath}" fill="${bodyColor}" fill-rule="evenodd" />
-            <path d="${eBarPath}" fill="${detailColor}" />
-          `;
+        // Parallel-edged sweeping diagonal 9 tail with clean gap under the ring
+        const tailPath =
+          'M 89.8 75.2 C 81.5 84.8 71.2 89.6 59.5 90.2 L 30.5 123.5 L 51.5 123.5 L 91.6 77.6 C 91.0 76.7 90.4 75.9 89.8 75.2 Z';
+
+        return `${wedges}<path d="${tailPath}" fill="${tailColor}" />`;
+      }
+
+      function getIconMarkup(mode, cls = 'w-full h-full') {
+        if (mode === 'dark' && GITHUB_DARK_LOGO_PNG) {
+          return `<img src="${GITHUB_DARK_LOGO_PNG}" alt="EPOCH9 Segmented 9 Logo" class="${cls} object-contain" />`;
         }
-
-        // 'continuous'
-        const ringPath = `
-          M 60 10 A 38 38 0 1 0 60 86 A 38 38 0 1 0 60 10 Z
-          M 60 27 A 21 21 0 1 1 60 69 A 21 21 0 1 1 60 27 Z
-        `;
-        const fluidTailPath = `
-          M 95.8 57.5 C 94.8 75.5 84.5 89.2 69.5 98.2 L 46.5 123 L 26.5 123
-          L 58.2 91.5 C 75.8 86.2 88.2 74.2 95.8 57.5 Z
-        `;
-        return `
-          <path d="${ringPath}" fill="${bodyColor}" fill-rule="evenodd" />
-          <path d="${fluidTailPath}" fill="${detailColor}" />
-        `;
+        const ringColor = mode === 'dark' ? BRAND.base : BRAND.dark;
+        const tailColor = mode === 'teal' ? BRAND.tint : BRAND.accent;
+        return `<svg class="${cls}" viewBox="0 0 120 132" fill="none" xmlns="http://www.w3.org/2000/svg">${buildSegmented9Inner(ringColor, tailColor)}</svg>`;
       }
 
-      function getIconSVG(shapeId, primaryFill, accentFill, fillMode, cls = 'w-full h-full') {
-        return `<svg class="${cls}" viewBox="0 0 120 132" fill="none" xmlns="http://www.w3.org/2000/svg">${buildMarkInnerSVG(shapeId, primaryFill, accentFill, fillMode)}</svg>`;
-      }
-
-      function getLockupSVG(shapeId, primaryFill, accentFill, wordmarkFill, fillMode, layout, maxWidthClass = 'max-w-[440px]', isExport = false) {
-        const inner = buildMarkInnerSVG(shapeId, primaryFill, accentFill, fillMode);
+      function getLockupSVG(ringColor, tailColor, wordmarkColor, layout, maxWidthClass = 'max-w-[480px]', isExport = false) {
+        const inner = buildSegmented9Inner(ringColor, tailColor);
 
         if (layout === 'horizontal') {
           const sizeAttrs = isExport ? 'width="520" height="150"' : `class="w-full ${maxWidthClass} h-auto"`;
@@ -745,7 +776,7 @@
               <text
                 x="156"
                 y="98"
-                fill="${wordmarkFill}"
+                fill="${wordmarkColor}"
                 font-family="'Plus Jakarta Sans', system-ui, sans-serif"
                 font-size="72"
                 font-weight="800"
@@ -755,7 +786,7 @@
           `.trim();
         }
 
-        const sizeAttrs = isExport ? 'width="320" height="230"' : `class="w-full max-w-[240px] h-auto"`;
+        const sizeAttrs = isExport ? 'width="320" height="230"' : `class="w-full max-w-[230px] h-auto"`;
         return `
           <svg ${sizeAttrs} viewBox="0 0 320 230" fill="none" xmlns="http://www.w3.org/2000/svg">
             <g transform="translate(100, 6)">
@@ -765,7 +796,7 @@
               x="160"
               y="204"
               text-anchor="middle"
-              fill="${wordmarkFill}"
+              fill="${wordmarkColor}"
               font-family="'Plus Jakarta Sans', system-ui, sans-serif"
               font-size="52"
               font-weight="800"
@@ -776,7 +807,7 @@
       }
 
       /* ---------------------------------------------------------
-         3. UTILITIES (CONTRAST, CLIPBOARD, TOAST)
+         3. UTILITIES
          --------------------------------------------------------- */
       function getReadableTextOn(hex) {
         const clean = hex.replace('#', '');
@@ -785,10 +816,21 @@
         const g = (num >> 8) & 255;
         const b = num & 255;
         const yiq = (r * 299 + g * 587 + b * 114) / 1000;
-        return yiq >= 150 ? '#0F172A' : '#FFFFFF';
+        return yiq >= 150 ? '#0B192C' : '#F8FAFC';
       }
 
       function copyToClipboard(text, label) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(
+            () => showToast(label || `Copied ${text}`),
+            () => fallbackCopy(text, label)
+          );
+          return;
+        }
+        fallbackCopy(text, label);
+      }
+
+      function fallbackCopy(text, label) {
         try {
           const ta = document.createElement('textarea');
           ta.value = text;
@@ -817,298 +859,145 @@
         }, 2200);
       }
 
-      function getShape() {
-        return SHAPES.find((s) => s.id === state.shapeId) || SHAPES[0];
-      }
-
-      function getPalette() {
-        return PALETTES.find((p) => p.id === state.paletteId) || PALETTES[0];
-      }
-
       /* ---------------------------------------------------------
-         4. RENDER TOP CONTROLS
+         4. RENDER CONTROLS & BOARD
          --------------------------------------------------------- */
-      function renderTopControls() {
-        const p = getPalette();
+      function renderControls() {
+        document.getElementById('nav-brand-icon').innerHTML = getIconMarkup('dark');
 
-        // Shape Buttons
-        const shapeContainer = document.getElementById('shape-buttons');
-        shapeContainer.innerHTML = SHAPES.map((s) => {
-          const active = s.id === state.shapeId;
-          const btnCls = active
-            ? 'bg-slate-900 text-white border-slate-900 shadow-sm'
-            : 'bg-slate-100 hover:bg-slate-200 text-slate-800 border-slate-200';
-          const iconPrimary = active ? '#FFFFFF' : p.dark;
-          const iconAccent = p.accent;
-
-          return `
-            <button
-              type="button"
-              data-shape="${s.id}"
-              class="shape-btn shrink-0 inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-bold border transition-all ${btnCls}"
-            >
-              <span class="w-5 h-5 flex items-center justify-center shrink-0">
-                ${getIconSVG(s.id, iconPrimary, iconAccent, state.fillMode, 'w-5 h-5')}
-              </span>
-              <span>${s.name}</span>
-            </button>
-          `;
-        }).join('');
-
-        shapeContainer.querySelectorAll('.shape-btn').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            state.shapeId = btn.dataset.shape;
-            renderAll();
-          });
+        document.querySelectorAll('.surface-btn').forEach((btn) => {
+          const active = btn.dataset.surface === state.surface;
+          btn.className = `surface-btn px-3 py-1.5 rounded-lg text-sm font-bold transition-all ${
+            active ? 'bg-white text-epoch-dark shadow-sm' : 'text-slate-600 hover:text-epoch-dark'
+          }`;
         });
 
-        // Palette Buttons
-        const palContainer = document.getElementById('palette-buttons');
-        palContainer.innerHTML = PALETTES.map((pal) => {
-          const active = pal.id === state.paletteId;
-          const btnCls = active
-            ? 'bg-slate-900 text-white border-slate-900 shadow-sm'
-            : 'bg-slate-100 hover:bg-slate-200 text-slate-800 border-slate-200';
-
-          return `
-            <button
-              type="button"
-              data-palette="${pal.id}"
-              class="palette-btn shrink-0 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-sm font-bold border transition-all ${btnCls}"
-            >
-              <span class="inline-flex items-center -space-x-1">
-                <span class="w-3.5 h-3.5 rounded-full border border-white/60" style="background-color: ${pal.dark};"></span>
-                <span class="w-3.5 h-3.5 rounded-full border border-white/60" style="background-color: ${pal.accent};"></span>
-              </span>
-              <span>${pal.name}</span>
-            </button>
-          `;
-        }).join('');
-
-        palContainer.querySelectorAll('.palette-btn').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            state.paletteId = btn.dataset.palette;
-            renderAll();
-          });
-        });
-
-        // Layout Toggles
         document.querySelectorAll('.layout-btn').forEach((btn) => {
           const active = btn.dataset.layout === state.layout;
           btn.className = `layout-btn px-3 py-1.5 rounded-lg text-sm font-bold transition-all ${
-            active ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'
+            active ? 'bg-white text-epoch-dark shadow-sm' : 'text-slate-600 hover:text-epoch-dark'
           }`;
         });
 
-        // Fill Mode Toggles
-        document.querySelectorAll('.fill-btn').forEach((btn) => {
-          const active = btn.dataset.fill === state.fillMode;
-          btn.className = `fill-btn px-3 py-1.5 rounded-lg text-sm font-bold transition-all ${
-            active ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'
-          }`;
-        });
-
-        // Merch Toggles
         document.querySelectorAll('.merch-btn').forEach((btn) => {
           const active = btn.dataset.merch === state.merch;
           btn.className = `merch-btn px-3.5 py-1.5 rounded-lg text-sm font-bold transition-all ${
-            active ? 'bg-slate-900 text-white shadow-sm' : 'text-slate-600 hover:text-slate-900'
+            active ? 'bg-epoch-dark text-white shadow-sm' : 'text-slate-600 hover:text-epoch-dark'
           }`;
         });
       }
 
-      /* ---------------------------------------------------------
-         5. RENDER BENTO BOARD CARDS
-         --------------------------------------------------------- */
-      function renderBoard() {
-        const s = getShape();
-        const p = getPalette();
-
-        // Outer Rich Canvas Background
-        document.body.style.backgroundColor = p.dark;
-
-        // CARD 1: HERO LOGO BANNER
+      function renderHero() {
         const heroCard = document.getElementById('card-hero');
-        heroCard.style.backgroundColor = p.base;
-        document.getElementById('hero-logo-slot').innerHTML = getLockupSVG(
-          s.id,
-          p.dark,
-          p.accent,
-          p.dark,
-          state.fillMode,
-          state.layout,
-          'max-w-[520px]'
-        );
+        const pill = document.getElementById('hero-surface-pill');
+        const circuit = document.getElementById('hero-circuit-overlay');
+        const slot = document.getElementById('hero-logo-slot');
 
-        // CARD 2: DARK BRAND HERO & SOCIAL PROFILE
-        const socialTop = document.getElementById('social-top-banner');
-        socialTop.style.background = `linear-gradient(155deg, ${p.mid} 0%, ${p.dark} 100%)`;
-        document.getElementById('social-organic-accent').style.backgroundColor = p.accent;
-        document.getElementById('social-organic-mid').style.backgroundColor = p.mid;
+        if (state.surface === 'light') {
+          heroCard.style.backgroundColor = BRAND.base;
+          circuit.style.opacity = '0';
+          pill.textContent = 'Primary Lockup · Light Surface (#F8FAFC)';
+          pill.className = 'relative z-10 mb-5 px-3.5 py-1 rounded-full text-xs font-bold tracking-wide uppercase bg-slate-200/80 text-epoch-dark';
+          slot.innerHTML = getLockupSVG(BRAND.dark, BRAND.accent, BRAND.dark, state.layout, 'max-w-[500px]');
+          return;
+        }
 
-        document.getElementById('social-app-tile-icon').innerHTML = getIconSVG(
-          s.id,
-          p.dark,
-          p.accent,
-          state.fillMode
-        );
+        if (state.surface === 'dark') {
+          heroCard.style.backgroundColor = BRAND.dark;
+          circuit.style.opacity = '1';
+          pill.textContent = 'Primary Lockup · Dark Surface (#0B192C)';
+          pill.className = 'relative z-10 mb-5 px-3.5 py-1 rounded-full text-xs font-bold tracking-wide uppercase bg-white/10 text-epoch-tint border border-white/15';
+          slot.innerHTML = getLockupSVG(BRAND.base, BRAND.accent, BRAND.base, state.layout, 'max-w-[500px]');
+          return;
+        }
 
+        // Sovereign Teal Surface
+        heroCard.style.backgroundColor = BRAND.accent;
+        circuit.style.opacity = '0.8';
+        pill.textContent = 'Accent Lockup · Sovereign Teal Surface (#0D9488)';
+        pill.className = 'relative z-10 mb-5 px-3.5 py-1 rounded-full text-xs font-bold tracking-wide uppercase bg-epoch-dark/25 text-white border border-white/20';
+        slot.innerHTML = getLockupSVG(BRAND.dark, BRAND.tint, BRAND.base, state.layout, 'max-w-[500px]');
+      }
+
+      function renderStaticBrandCards() {
+        // Social Card Icons & Lockup
+        document.getElementById('social-app-tile-icon').innerHTML = getIconMarkup('light');
         document.getElementById('social-banner-lockup').innerHTML = getLockupSVG(
-          s.id,
-          '#FFFFFF',
-          p.accent,
-          '#FFFFFF',
-          state.fillMode,
+          BRAND.base,
+          BRAND.accent,
+          BRAND.base,
           'horizontal',
           'max-w-[260px]'
         );
+        document.getElementById('social-avatar-icon').innerHTML = getIconMarkup('dark');
 
-        const socialAvatar = document.getElementById('social-avatar');
-        socialAvatar.style.backgroundColor = p.dark;
-        document.getElementById('social-avatar-icon').innerHTML = getIconSVG(
-          s.id,
-          '#FFFFFF',
-          p.accent,
-          state.fillMode
-        );
+        // Phone Icons
+        document.getElementById('phone-app-dark').innerHTML = getIconMarkup('dark');
+        document.getElementById('phone-app-light').innerHTML = getIconMarkup('light');
 
-        document.getElementById('social-handle-title').style.color = p.dark;
-        document.getElementById('social-bio-1').style.color = p.dark;
-
-        const followBtn = document.getElementById('social-follow-btn');
-        followBtn.style.backgroundColor = p.accent;
-        followBtn.style.color = getReadableTextOn(p.accent);
-
-        ['stat-1', 'stat-2', 'stat-3'].forEach((id) => {
-          document.getElementById(id).style.color = p.dark;
-        });
-
-        // CARD 3: BRAND TYPOGRAPHY
-        document.getElementById('card-typography').style.backgroundColor = p.base;
-        document.getElementById('typo-title').style.color = p.accentText;
-        document.getElementById('typo-aa').style.color = p.dark;
-        document.getElementById('typo-font-name').style.color = p.dark;
-        document.getElementById('typo-numbers').style.color = p.dark;
-
-        document.getElementById('ratio-bar-60').style.backgroundColor = p.dark;
-        document.getElementById('ratio-bar-30').style.backgroundColor = p.accent;
-        document.getElementById('ratio-bar-10').style.backgroundColor = p.softTint;
-
-        // CARD 4: VISUAL COLOR SWATCH STRIP (4 Seamless Blocks)
-        const swatchBlocks = [
-          { hex: p.dark, label: '30%' },
-          { hex: p.mid, label: 'Mid' },
-          { hex: p.accent, label: '10%' },
-          { hex: p.softTint, label: 'Tint' },
-        ];
+        // 5-Token Swatch Strip
         const swatchStrip = document.getElementById('swatch-strip');
-        swatchStrip.innerHTML = swatchBlocks.map((b) => {
-          const textColor = getReadableTextOn(b.hex);
-          return `
-            <button
-              type="button"
-              data-copy-hex="${b.hex}"
-              class="swatch-block morph group relative h-full flex flex-col items-center justify-end p-3 focus:outline-none"
-              style="background-color: ${b.hex}; color: ${textColor};"
-              title="Click to copy ${b.hex}"
-            >
-              <span class="text-xs sm:text-sm font-extrabold tracking-tight opacity-0 group-hover:opacity-100 transition-opacity">
-                ${b.hex}
-              </span>
-            </button>
-          `;
-        }).join('');
+        swatchStrip.innerHTML = BRAND.swatches
+          .map((s) => {
+            const textColor = getReadableTextOn(s.hex);
+            return `
+              <button
+                type="button"
+                data-copy-hex="${s.hex}"
+                class="swatch-block morph group relative h-full flex flex-col items-center justify-end p-2.5 focus:outline-none hover:brightness-95"
+                style="background-color: ${s.hex}; color: ${textColor};"
+                title="Click to copy ${s.hex} (${s.token})"
+              >
+                <span class="text-[10px] font-bold uppercase tracking-wider opacity-70 mb-0.5">${s.role}</span>
+                <span class="text-[11px] sm:text-xs font-extrabold tracking-tight">${s.hex}</span>
+              </button>
+            `;
+          })
+          .join('');
 
         swatchStrip.querySelectorAll('.swatch-block').forEach((btn) => {
           btn.addEventListener('click', () => {
             copyToClipboard(btn.dataset.copyHex, `Copied ${btn.dataset.copyHex}`);
           });
         });
-
-        // CARD 5: MERCH / PHYSICAL PREVIEW
-        renderMerchMockup(s, p);
-
-        // CARD 6: SMARTPHONE HOME SCREEN PREVIEW
-        document.getElementById('card-phone').style.background = `linear-gradient(160deg, ${p.mid} 0%, ${p.dark} 100%)`;
-        document.getElementById('phone-screen').style.background = `linear-gradient(180deg, ${p.dark} 0%, #090E1A 100%)`;
-        document.getElementById('phone-app-icon').innerHTML = getIconSVG(
-          s.id,
-          p.dark,
-          p.accent,
-          state.fillMode
-        );
-        const appAccent = document.getElementById('phone-app-accent');
-        appAccent.style.backgroundColor = p.accent;
-        appAccent.style.color = getReadableTextOn(p.accent);
       }
 
-      /* ---------------------------------------------------------
-         6. STUDIO MERCH MOCKUPS (TOTE BAG & LAPTOP SLEEVE)
-         --------------------------------------------------------- */
-      function renderMerchMockup(s, p) {
+      function renderMerch() {
         const stage = document.getElementById('merch-stage');
-        const markInner = buildMarkInnerSVG(s.id, '#FFFFFF', p.accent, state.fillMode);
+        const markInner = buildSegmented9Inner(BRAND.base, BRAND.accent);
 
         if (state.merch === 'tote') {
           stage.innerHTML = `
             <svg class="w-full max-w-[360px] h-auto drop-shadow-xl" viewBox="0 0 360 320" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <!-- Bold Studio Accent Circle Backdrop -->
-              <circle cx="245" cy="215" r="88" fill="${p.accent}" />
-              <!-- Plinth Shadow Base -->
-              <ellipse cx="172" cy="282" rx="115" ry="22" fill="${p.mid}" />
-              <!-- White Circular Studio Plinth -->
+              <circle cx="245" cy="215" r="88" fill="${BRAND.accent}" />
+              <ellipse cx="172" cy="282" rx="115" ry="22" fill="${BRAND.mid}" />
               <ellipse cx="172" cy="270" rx="102" ry="18" fill="#FFFFFF" />
-              <ellipse cx="172" cy="268" rx="96" ry="15" fill="#F8FAFC" />
-
-              <!-- Tote Bag Handles -->
-              <path d="M 128 96 C 128 40, 216 40, 216 96" stroke="${p.dark}" stroke-width="14" stroke-linecap="round" fill="none" />
-              <path d="M 142 96 C 142 52, 202 52, 202 96" stroke="${p.mid}" stroke-width="10" stroke-linecap="round" fill="none" opacity="0.65" />
-
-              <!-- Tote Bag Interior Accent Lining -->
-              <path d="M 96 96 L 248 96 L 238 112 L 106 112 Z" fill="${p.accent}" />
-
-              <!-- Tote Bag Main Dark Fabric Body -->
-              <path d="M 96 96 L 248 96 L 236 264 Q 235 272 226 272 L 118 272 Q 109 272 108 264 Z" fill="${p.dark}" />
-
-              <!-- Subtle Fabric Side Highlight -->
+              <ellipse cx="172" cy="268" rx="96" ry="15" fill="${BRAND.base}" />
+              <path d="M 128 96 C 128 40, 216 40, 216 96" stroke="${BRAND.dark}" stroke-width="14" stroke-linecap="round" fill="none" />
+              <path d="M 142 96 C 142 52, 202 52, 202 96" stroke="${BRAND.mid}" stroke-width="10" stroke-linecap="round" fill="none" opacity="0.65" />
+              <path d="M 96 96 L 248 96 L 238 112 L 106 112 Z" fill="${BRAND.accent}" />
+              <path d="M 96 96 L 248 96 L 236 264 Q 235 272 226 272 L 118 272 Q 109 272 108 264 Z" fill="${BRAND.dark}" />
               <path d="M 96 96 L 116 96 L 124 272 L 118 272 Q 109 272 108 264 Z" fill="#FFFFFF" opacity="0.06" />
-
-              <!-- Subtle Corner Accent Graphic on Bag -->
-              <path d="M 108 232 Q 134 232 136 272 L 118 272 Q 109 272 108 264 Z" fill="${p.accent}" />
-
-              <!-- Dynamic EPOCH9 Logo on Bag Front -->
-              <g transform="translate(120, 166) scale(0.28)">
+              <path d="M 108 232 Q 134 232 136 272 L 118 272 Q 109 272 108 264 Z" fill="${BRAND.accent}" />
+              <g transform="translate(118, 166) scale(0.28)">
                 ${markInner}
               </g>
-              <text
-                x="160"
-                y="191"
-                fill="#FFFFFF"
-                font-family="'Plus Jakarta Sans', system-ui, sans-serif"
-                font-size="18"
-                font-weight="800"
-                letter-spacing="1.2"
-              >EPOCH9</text>
+              <text x="158" y="191" fill="${BRAND.base}" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="18" font-weight="800" letter-spacing="1.2">EPOCH9</text>
             </svg>
           `;
           return;
         }
 
-        // Laptop Sleeve Mockup
         stage.innerHTML = `
-          <div class="relative w-full max-w-[330px] aspect-[4/3] rounded-[28px] p-5 shadow-2xl flex items-center justify-center sleeve-weave border border-white/10" style="background-color: ${p.dark};">
-            <!-- Zipper Track Top-Right -->
+          <div class="relative w-full max-w-[330px] aspect-[4/3] rounded-[28px] p-5 shadow-2xl flex items-center justify-center sleeve-weave border border-white/10" style="background-color: ${BRAND.dark};">
             <div class="absolute top-3 right-6 left-12 h-1.5 rounded-full bg-black/40 border-b border-white/10"></div>
-            <!-- Accent Zipper Pull -->
             <div class="absolute top-1.5 right-5 flex items-center gap-1">
               <div class="w-4 h-3 rounded bg-slate-400"></div>
-              <div class="w-8 h-3.5 rounded-full shadow-md" style="background-color: ${p.accent};"></div>
+              <div class="w-8 h-3.5 rounded-full shadow-md" style="background-color: ${BRAND.accent};"></div>
             </div>
-
-            <!-- Stitched Patch Badge -->
             <div class="w-44 h-44 rounded-3xl border-2 border-dashed border-white/20 bg-black/25 flex flex-col items-center justify-center p-5 shadow-inner">
               <div class="w-20 h-22 mb-2.5">
-                ${getIconSVG(s.id, '#FFFFFF', p.accent, state.fillMode, 'w-full h-full')}
+                ${getIconMarkup('dark')}
               </div>
               <span class="text-white font-extrabold text-lg tracking-[0.18em]">EPOCH9</span>
             </div>
@@ -1117,49 +1006,21 @@
       }
 
       /* ---------------------------------------------------------
-         7. MODALS ("READ WHY" & "EXPORT & TOKENS")
+         5. EXPORT MODAL (SVG, HIGH-RES PNG, CSS, TAILWIND)
          --------------------------------------------------------- */
-      function renderWhyModal() {
-        const s = getShape();
-        const p = getPalette();
-
-        document.getElementById('why-modal-title').textContent = `${s.name} × ${p.name}`;
-        document.getElementById('why-modal-body').innerHTML = `
-          <!-- Palette Strategy -->
-          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-base font-extrabold text-slate-900">Color Palette: ${p.name}</span>
-              <span class="text-xs font-bold px-3 py-1 rounded-full bg-white border border-slate-200 text-slate-700">${p.origin}</span>
-            </div>
-            <p class="text-sm font-medium text-slate-700 leading-relaxed">${p.why}</p>
-            <p class="text-sm font-medium text-slate-600 leading-relaxed"><strong class="text-slate-900">60-30-10 Role:</strong> ${p.rule603010}</p>
-            <p class="text-sm font-medium text-slate-600 leading-relaxed"><strong class="text-slate-900">Team Discussion Note:</strong> ${p.tradeoff}</p>
-          </div>
-
-          <!-- Shape Strategy -->
-          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
-            <div class="text-base font-extrabold text-slate-900">Logo Shape: ${s.name}</div>
-            <p class="text-sm font-medium text-slate-700 leading-relaxed">${s.rationale}</p>
-            <p class="text-sm font-medium text-slate-600 leading-relaxed"><strong class="text-slate-900">Key Advantage:</strong> ${s.strength}</p>
-          </div>
-        `;
-      }
-
       function getCodeSnippet(tab) {
-        const p = getPalette();
-        const s = getShape();
         if (tab === 'tailwind') {
-          return `// tailwind.config.js — EPOCH9 (${p.name})
+          return `// tailwind.config.js — EPOCH9 Official Brand Tokens (v1.0)
 export default {
   theme: {
     extend: {
       colors: {
         epoch: {
-          base: '${p.base}',       // 60% Base
-          dark: '${p.dark}',       // 30% Structure
-          mid: '${p.mid}',        // Secondary Surface
-          accent: '${p.accent}',     // 10% Brand Accent
-          tint: '${p.softTint}',       // Soft Highlight
+          base: '${BRAND.base}',   // 60% Base Light
+          dark: '${BRAND.dark}',   // 60% Deep Dark
+          mid: '${BRAND.mid}',    // 30% Mid Navy
+          accent: '${BRAND.accent}', // 10% Sovereign Teal
+          tint: '${BRAND.tint}',   // 10% Teal Tint
         },
       },
       fontFamily: {
@@ -1170,63 +1031,79 @@ export default {
 };`;
         }
 
-        return `/* EPOCH9 Brand Tokens — ${s.name} × ${p.name} */
+        return `/* EPOCH9 Official Brand Tokens — Segmented 9 × Sovereign Teal (v1.0) */
 :root {
-  --e9-base: ${p.base};
-  --e9-dark: ${p.dark};
-  --e9-mid: ${p.mid};
-  --e9-accent: ${p.accent};
-  --e9-tint: ${p.softTint};
+  --e9-base: ${BRAND.base};   /* 60% Base Light */
+  --e9-dark: ${BRAND.dark};   /* 60% Deep Dark */
+  --e9-mid: ${BRAND.mid};    /* 30% Mid Navy */
+  --e9-accent: ${BRAND.accent}; /* 10% Sovereign Teal */
+  --e9-tint: ${BRAND.tint};   /* 10% Teal Tint */
 }`;
       }
 
       function renderExportModal() {
-        const s = getShape();
-        const p = getPalette();
-        document.getElementById('export-modal-title').textContent = `${s.name} × ${p.name}`;
-
         document.querySelectorAll('.code-tab-btn').forEach((btn) => {
           const active = btn.dataset.codeTab === state.codeTab;
           btn.className = `code-tab-btn px-3.5 py-1.5 rounded-lg text-sm font-bold transition-all ${
-            active ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'
+            active ? 'bg-white text-epoch-dark shadow-sm' : 'text-slate-600 hover:text-epoch-dark'
           }`;
         });
-
         document.getElementById('export-code-block').textContent = getCodeSnippet(state.codeTab);
       }
 
       function downloadSVG(mode) {
-        try {
-          const s = getShape();
-          const p = getPalette();
-          const isDark = mode === 'dark';
-          const svgString = getLockupSVG(
-            s.id,
-            isDark ? '#FFFFFF' : p.dark,
-            p.accent,
-            isDark ? '#FFFFFF' : p.dark,
-            state.fillMode,
-            state.layout,
-            '',
-            true
-          );
-          const blob = new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' });
-          const url = URL.createObjectURL(blob);
+        const isDark = mode === 'dark';
+        const svgString = getLockupSVG(
+          isDark ? BRAND.base : BRAND.dark,
+          BRAND.accent,
+          isDark ? BRAND.base : BRAND.dark,
+          state.layout,
+          '',
+          true
+        );
+        const blob = new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `epoch9-official-${state.layout}-${mode}.svg`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast(`Downloaded ${mode} SVG`);
+      }
+
+      function downloadTransparentPNG(mode) {
+        const isDark = mode === 'dark';
+        const ring = isDark ? BRAND.base : BRAND.dark;
+        const svgString = `<svg width="1024" height="1126" viewBox="0 0 120 132" fill="none" xmlns="http://www.w3.org/2000/svg">${buildSegmented9Inner(ring, BRAND.accent)}</svg>`;
+        const blob = new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const img = new Image();
+
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          canvas.width = 2048;
+          canvas.height = 2048;
+          const ctx = canvas.getContext('2d');
+          const drawW = 1600;
+          const drawH = (132 / 120) * drawW;
+          ctx.drawImage(img, (2048 - drawW) / 2, (2048 - drawH) / 2, drawW, drawH);
+          URL.revokeObjectURL(url);
+
+          const pngUrl = canvas.toDataURL('image/png');
           const a = document.createElement('a');
-          a.href = url;
-          a.download = `epoch9-${s.id}-${p.id}-${state.layout}-${mode}.svg`;
+          a.href = pngUrl;
+          a.download = `epoch9-segmented9-${mode}-transparent.png`;
           document.body.appendChild(a);
           a.click();
           document.body.removeChild(a);
-          URL.revokeObjectURL(url);
-          showToast(`Downloaded ${mode} SVG`);
-        } catch (err) {
-          showToast('Could not download SVG');
-        }
+          showToast(`Downloaded ${mode} transparent PNG`);
+        };
+        img.src = url;
       }
 
       function openModal(id) {
-        if (id === 'modal-why') renderWhyModal();
         if (id === 'modal-export') renderExportModal();
         const el = document.getElementById(id);
         el.classList.remove('hidden');
@@ -1240,24 +1117,25 @@ export default {
       }
 
       function renderAll() {
-        renderTopControls();
-        renderBoard();
+        renderControls();
+        renderHero();
+        renderMerch();
       }
 
       /* ---------------------------------------------------------
-         8. EVENT BINDINGS
+         6. EVENT BINDINGS
          --------------------------------------------------------- */
       function bindEvents() {
-        document.querySelectorAll('.layout-btn').forEach((btn) => {
+        document.querySelectorAll('.surface-btn').forEach((btn) => {
           btn.addEventListener('click', () => {
-            state.layout = btn.dataset.layout;
+            state.surface = btn.dataset.surface;
             renderAll();
           });
         });
 
-        document.querySelectorAll('.fill-btn').forEach((btn) => {
+        document.querySelectorAll('.layout-btn').forEach((btn) => {
           btn.addEventListener('click', () => {
-            state.fillMode = btn.dataset.fill;
+            state.layout = btn.dataset.layout;
             renderAll();
           });
         });
@@ -1269,25 +1147,23 @@ export default {
           });
         });
 
-        document.getElementById('btn-open-why').addEventListener('click', () => openModal('modal-why'));
+        document.getElementById('btn-open-story').addEventListener('click', () => openModal('modal-story'));
         document.getElementById('btn-open-export').addEventListener('click', () => openModal('modal-export'));
 
         document.querySelectorAll('[data-close-modal]').forEach((btn) => {
           btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
         });
 
-        // Close modal on backdrop click
-        ['modal-why', 'modal-export'].forEach((id) => {
+        ['modal-story', 'modal-export'].forEach((id) => {
           const modal = document.getElementById(id);
           modal.addEventListener('click', (e) => {
             if (e.target === modal) closeModal(id);
           });
         });
 
-        // Close modal on Escape key
         window.addEventListener('keydown', (e) => {
           if (e.key === 'Escape') {
-            closeModal('modal-why');
+            closeModal('modal-story');
             closeModal('modal-export');
           }
         });
@@ -1305,10 +1181,13 @@ export default {
 
         document.getElementById('btn-dl-svg-light').addEventListener('click', () => downloadSVG('light'));
         document.getElementById('btn-dl-svg-dark').addEventListener('click', () => downloadSVG('dark'));
+        document.getElementById('btn-dl-png-light').addEventListener('click', () => downloadTransparentPNG('light'));
+        document.getElementById('btn-dl-png-dark').addEventListener('click', () => downloadTransparentPNG('dark'));
       }
 
       window.addEventListener('DOMContentLoaded', () => {
         bindEvents();
+        renderStaticBrandCards();
         renderAll();
       });
     })();
