@@ -6,16 +6,11 @@
   <title>EPOCH9 — Official Brand Identity System v1.0</title>
 
   <!--
-    GITHUB PNG FAVICON:
-    Once you upload your PNG to your repo at /assets/epoch9-logo.png,
-    uncomment the line below to use it as the site favicon too.
+    MAIN BRANCH LOGO LINK (GitHub Pages is case-sensitive):
+    Make sure the filename below matches your uploaded file on `main` exactly
+    (e.g. ./Epoch9-Logo.png or ./Epoch9-Logo.jpg).
   -->
-  <!-- <link rel="icon" type="image/png" href="./assets/epoch9-logo.png" /> -->
-  <link
-    rel="icon"
-    type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 132'%3E%3Crect width='120' height='132' rx='26' fill='%230B192C'/%3E%3Ccircle cx='60' cy='48' r='29' fill='none' stroke='%23F8FAFC' stroke-width='15' stroke-dasharray='18 4.8'/%3E%3Cpath d='M89 76L51 122H31L60 89C71 88 81 84 89 76Z' fill='%230D9488'/%3E%3C/svg%3E"
-  />
+  <link rel="icon" type="image/png" href="./Epoch9-Logo.png" />
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -239,7 +234,7 @@
         <!-- Surface Label Pill -->
         <span
           id="hero-surface-pill"
-          class="relative z-10 mb-5 px-3 py-1 rounded-full text-xs font-bold tracking-wide uppercase"
+          class="relative z-10 mb-5 px-3.5 py-1 rounded-full text-xs font-bold tracking-wide uppercase"
         >
           Primary Lockup · Light Surface (#F8FAFC)
         </span>
@@ -420,7 +415,7 @@
       </section>
 
       <!-- =====================================================
-           CARD 6: SMARTPHONE HOME SCREEN & FAVICON CLARITY PREVIEW
+           CARD 6: SMARTPHONE HOME SCREEN & APP TILE PREVIEW
            ===================================================== -->
       <section
         class="bento-card relative min-h-[360px] sm:min-h-[400px] shadow-2xl shadow-black/25 flex items-end justify-center px-6 pt-10 overflow-hidden"
@@ -599,28 +594,41 @@
       </div>
 
       <div class="p-7 overflow-y-auto space-y-6">
-        <!-- Vector SVG Downloads -->
+        <!-- Official Profile & Social Cards -->
         <div>
-          <div class="text-sm font-bold text-epoch-dark mb-2.5">Vector Logo Downloads (SVG)</div>
+          <div class="text-sm font-bold text-epoch-dark mb-2.5">Official Profile Cards (1024×1024 · Borderless)</div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <button id="btn-dl-svg-light" type="button" class="flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-epoch-dark text-sm font-bold border border-slate-200 transition-colors">
-              Light Surface SVG
+            <button id="btn-dl-wa-jpg" type="button" class="flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-epoch-dark hover:bg-epoch-mid text-white text-sm font-bold transition-colors">
+              WhatsApp Profile Card (JPEG)
             </button>
-            <button id="btn-dl-svg-dark" type="button" class="flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-epoch-dark hover:bg-epoch-mid text-white text-sm font-bold transition-colors">
-              Dark Surface SVG
+            <button id="btn-dl-card-png" type="button" class="flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-epoch-accent hover:opacity-90 text-white text-sm font-bold transition-opacity">
+              Rounded Brand Card (PNG)
             </button>
           </div>
         </div>
 
-        <!-- Transparent PNG Downloads -->
+        <!-- Transparent Master PNG Downloads -->
         <div>
-          <div class="text-sm font-bold text-epoch-dark mb-2.5">Transparent Master Downloads (High-Res PNG)</div>
+          <div class="text-sm font-bold text-epoch-dark mb-2.5">Transparent Master Icons (2048×2048 PNG)</div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <button id="btn-dl-png-light" type="button" class="flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-teal-50 hover:bg-teal-100 text-teal-900 text-sm font-bold border border-teal-200 transition-colors">
-              Light Icon PNG (Transparent)
+              Light Surface Icon PNG
             </button>
-            <button id="btn-dl-png-dark" type="button" class="flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-epoch-accent hover:opacity-90 text-white text-sm font-bold transition-opacity">
-              Dark Icon PNG (Transparent)
+            <button id="btn-dl-png-dark" type="button" class="flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold transition-colors">
+              Dark Surface Icon PNG
+            </button>
+          </div>
+        </div>
+
+        <!-- Vector SVG Downloads -->
+        <div>
+          <div class="text-sm font-bold text-epoch-dark mb-2.5">Vector Lockups (Scalable SVG)</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <button id="btn-dl-svg-light" type="button" class="flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-epoch-dark text-sm font-bold border border-slate-200 transition-colors">
+              Light Surface Lockup SVG
+            </button>
+            <button id="btn-dl-svg-dark" type="button" class="flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-epoch-dark text-sm font-bold border border-slate-200 transition-colors">
+              Dark Surface Lockup SVG
             </button>
           </div>
         </div>
@@ -666,14 +674,14 @@
       'use strict';
 
       /* ---------------------------------------------------------
-         OPTIONAL GITHUB PNG HOOK:
-         Upload your transparent white-and-teal logo PNG to GitHub
-         (e.g. './assets/epoch9-logo.png') and paste the relative
-         path below if you want dark surfaces to render your PNG.
-         Leave empty ('') to use the mathematically crisp built-in
-         two-tone SVG across every surface.
+         MAIN BRANCH LOGO PATH:
+         Points to your uploaded logo in the root of `main`.
+         Update this exact filename if your file is named differently
+         (e.g. './Epoch9-Logo.jpg' or './assets/Epoch9-Logo.png').
+         If the file is missing, the page automatically falls back
+         to the built-in vector SVG with zero broken images.
          --------------------------------------------------------- */
-      const GITHUB_DARK_LOGO_PNG = '';
+      const GITHUB_DARK_LOGO_PNG = './Epoch9-Logo.png';
 
       /* ---------------------------------------------------------
          1. OFFICIAL RATIFIED BRAND TOKENS (Sovereign Teal)
@@ -703,7 +711,6 @@
 
       /* ---------------------------------------------------------
          2. PARALLEL-GAP SEGMENTED 9 SVG GENERATOR (Favicon-Ready)
-         Matches the crisp wide uniform channels of the official mark.
          --------------------------------------------------------- */
       function describeParallelSegment(cx, cy, rInner, rOuter, axisStartDeg, axisEndDeg, halfGap) {
         const rad = (deg) => (deg * Math.PI) / 180;
@@ -738,7 +745,7 @@
         const cy = 48;
         const rOuter = 38;
         const rInner = 20;
-        const halfGap = 2.05; // Uniform 4.1px parallel channels — stays clear at 16px favicon
+        const halfGap = 2.05;
 
         let wedges = '';
         for (let i = 0; i < 8; i++) {
@@ -747,20 +754,33 @@
           wedges += `<path d="${describeParallelSegment(cx, cy, rInner, rOuter, startAxis, endAxis, halfGap)}" fill="${ringColor}" />`;
         }
 
-        // Parallel-edged sweeping diagonal 9 tail with clean gap under the ring
         const tailPath =
           'M 89.8 75.2 C 81.5 84.8 71.2 89.6 59.5 90.2 L 30.5 123.5 L 51.5 123.5 L 91.6 77.6 C 91.0 76.7 90.4 75.9 89.8 75.2 Z';
 
         return `${wedges}<path d="${tailPath}" fill="${tailColor}" />`;
       }
 
-      function getIconMarkup(mode, cls = 'w-full h-full') {
-        if (mode === 'dark' && GITHUB_DARK_LOGO_PNG) {
-          return `<img src="${GITHUB_DARK_LOGO_PNG}" alt="EPOCH9 Segmented 9 Logo" class="${cls} object-contain" />`;
-        }
+      function getIconSVG(mode, cls = 'w-full h-full') {
         const ringColor = mode === 'dark' ? BRAND.base : BRAND.dark;
         const tailColor = mode === 'teal' ? BRAND.tint : BRAND.accent;
         return `<svg class="${cls}" viewBox="0 0 120 132" fill="none" xmlns="http://www.w3.org/2000/svg">${buildSegmented9Inner(ringColor, tailColor)}</svg>`;
+      }
+
+      // Automatic fallback if GITHUB_DARK_LOGO_PNG fails to load
+      window.__e9LogoFallback = function (imgEl) {
+        if (!imgEl || !imgEl.parentNode) return;
+        const cls = imgEl.dataset.fallbackClass || 'w-full h-full';
+        const wrapper = document.createElement('div');
+        wrapper.innerHTML = getIconSVG('dark', cls);
+        imgEl.parentNode.replaceChild(wrapper.firstChild, imgEl);
+      };
+
+      function getIconMarkup(mode, cls = 'w-full h-full') {
+        if (mode === 'dark' && GITHUB_DARK_LOGO_PNG) {
+          // mix-blend-lighten keeps white + Sovereign Teal vivid while making pure black (#000) invisible on #0B192C
+          return `<img src="${GITHUB_DARK_LOGO_PNG}" alt="EPOCH9 Segmented 9 Logo" data-fallback-class="${cls}" onerror="window.__e9LogoFallback(this)" class="${cls} object-contain mix-blend-lighten" />`;
+        }
+        return getIconSVG(mode, cls);
       }
 
       function getLockupSVG(ringColor, tailColor, wordmarkColor, layout, maxWidthClass = 'max-w-[480px]', isExport = false) {
@@ -911,7 +931,6 @@
           return;
         }
 
-        // Sovereign Teal Surface
         heroCard.style.backgroundColor = BRAND.accent;
         circuit.style.opacity = '0.8';
         pill.textContent = 'Accent Lockup · Sovereign Teal Surface (#0D9488)';
@@ -920,7 +939,6 @@
       }
 
       function renderStaticBrandCards() {
-        // Social Card Icons & Lockup
         document.getElementById('social-app-tile-icon').innerHTML = getIconMarkup('light');
         document.getElementById('social-banner-lockup').innerHTML = getLockupSVG(
           BRAND.base,
@@ -931,11 +949,9 @@
         );
         document.getElementById('social-avatar-icon').innerHTML = getIconMarkup('dark');
 
-        // Phone Icons
         document.getElementById('phone-app-dark').innerHTML = getIconMarkup('dark');
         document.getElementById('phone-app-light').innerHTML = getIconMarkup('light');
 
-        // 5-Token Swatch Strip
         const swatchStrip = document.getElementById('swatch-strip');
         swatchStrip.innerHTML = BRAND.swatches
           .map((s) => {
@@ -1006,7 +1022,7 @@
       }
 
       /* ---------------------------------------------------------
-         5. EXPORT MODAL (SVG, HIGH-RES PNG, CSS, TAILWIND)
+         5. EXPORT MODAL (CARDS, PNG, SVG, CSS, TAILWIND)
          --------------------------------------------------------- */
       function getCodeSnippet(tab) {
         if (tab === 'tailwind') {
@@ -1051,6 +1067,15 @@ export default {
         document.getElementById('export-code-block').textContent = getCodeSnippet(state.codeTab);
       }
 
+      function triggerDownload(url, filename) {
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      }
+
       function downloadSVG(mode) {
         const isDark = mode === 'dark';
         const svgString = getLockupSVG(
@@ -1063,12 +1088,7 @@ export default {
         );
         const blob = new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' });
         const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `epoch9-official-${state.layout}-${mode}.svg`;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
+        triggerDownload(url, `epoch9-official-${state.layout}-${mode}.svg`);
         URL.revokeObjectURL(url);
         showToast(`Downloaded ${mode} SVG`);
       }
@@ -1091,14 +1111,70 @@ export default {
           ctx.drawImage(img, (2048 - drawW) / 2, (2048 - drawH) / 2, drawW, drawH);
           URL.revokeObjectURL(url);
 
-          const pngUrl = canvas.toDataURL('image/png');
-          const a = document.createElement('a');
-          a.href = pngUrl;
-          a.download = `epoch9-segmented9-${mode}-transparent.png`;
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
+          triggerDownload(canvas.toDataURL('image/png'), `epoch9-segmented9-${mode}-transparent.png`);
           showToast(`Downloaded ${mode} transparent PNG`);
+        };
+        img.src = url;
+      }
+
+      function drawRoundedRectPath(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.lineTo(x + w - r, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+        ctx.lineTo(x + w, y + h - r);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        ctx.lineTo(x + r, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+        ctx.lineTo(x, y + r);
+        ctx.quadraticCurveTo(x, y, x + r, y);
+        ctx.closePath();
+      }
+
+      // Downloads borderless 1024x1024 profile card: JPEG (square for WhatsApp circle crop) or rounded PNG
+      async function downloadProfileCard(format) {
+        if (document.fonts && document.fonts.ready) {
+          await document.fonts.ready;
+        }
+        const size = 1024;
+        const svgMark = `<svg width="560" height="616" viewBox="0 0 120 132" fill="none" xmlns="http://www.w3.org/2000/svg">${buildSegmented9Inner(BRAND.base, BRAND.accent)}</svg>`;
+        const blob = new Blob([svgMark], { type: 'image/svg+xml;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const img = new Image();
+
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext('2d');
+
+          if (format === 'jpeg') {
+            ctx.fillStyle = BRAND.dark;
+            ctx.fillRect(0, 0, size, size);
+          } else {
+            drawRoundedRectPath(ctx, 0, 0, size, size, 176);
+            ctx.fillStyle = BRAND.dark;
+            ctx.fill();
+          }
+
+          // Two-tone Segmented 9 centered in upper canvas
+          const markW = 540;
+          const markH = (132 / 120) * markW;
+          ctx.drawImage(img, (size - markW) / 2, 118, markW, markH);
+          URL.revokeObjectURL(url);
+
+          // Clean EPOCH9 wordmark (no extra taglines or borders)
+          ctx.fillStyle = BRAND.base;
+          ctx.font = '800 136px "Plus Jakarta Sans", system-ui, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('EPOCH9', size / 2, 858);
+
+          const mime = format === 'jpeg' ? 'image/jpeg' : 'image/png';
+          const ext = format === 'jpeg' ? 'jpg' : 'png';
+          const filename = format === 'jpeg' ? 'epoch9-whatsapp-profile.jpg' : 'epoch9-rounded-brand-card.png';
+          triggerDownload(canvas.toDataURL(mime, 0.96), filename);
+          showToast(`Downloaded ${ext.toUpperCase()} profile card`);
         };
         img.src = url;
       }
@@ -1179,6 +1255,8 @@ export default {
           copyToClipboard(getCodeSnippet(state.codeTab), `Copied ${state.codeTab.toUpperCase()} tokens`);
         });
 
+        document.getElementById('btn-dl-wa-jpg').addEventListener('click', () => downloadProfileCard('jpeg'));
+        document.getElementById('btn-dl-card-png').addEventListener('click', () => downloadProfileCard('png'));
         document.getElementById('btn-dl-svg-light').addEventListener('click', () => downloadSVG('light'));
         document.getElementById('btn-dl-svg-dark').addEventListener('click', () => downloadSVG('dark'));
         document.getElementById('btn-dl-png-light').addEventListener('click', () => downloadTransparentPNG('light'));
